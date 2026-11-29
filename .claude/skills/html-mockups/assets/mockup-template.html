@@ -23,9 +23,10 @@
     `select: true`, with the CSS `variable` it sets, or `redraw: true` when the components read it.
   - A value tuned by eye (the width of the terminal) is a slider: `range` and the CSS `variable`
     it sets, with its `unit` if it has one.
-  - sections() lists every scenario and state, each drawn as a terminal; a new section goes at
-    the top, so that the owner finds it at once. Past ten sections, a table of contents under
-    the header links to each.
+  - sections() lists every scenario and state, each drawn as a terminal. What is still open goes at
+    the top, so that the owner finds it at once; once decided, it moves to its place in the order of
+    the page, so that the mock-up reads in order. Past ten sections, a table of contents under the
+    header links to each.
 
   Serve the repository root without cache, on the port of the project (docs/technical-choices.md),
   so that the page reaches assets/ even in a sandboxed browser (mockup-screenshots skill):
@@ -154,7 +155,7 @@
   const REPOSITORIES = [["~/projects/exile-market", "1.2 GB", true], ["~/projects/old-prototype", "312 MB", false], ["~/projects/stepwise", "88 MB", true]];
   const EMPTY = "Nothing found under ~/projects.";
 
-  // Every scenario and state: [section title, [[label, html], …]], the newest section first.
+  // Every scenario and state: [section title, [[label, html], …]], in the order of the page, what is still open first.
   // Built at each render, since the components read the choices (the borders).
   const sections = () => [
     ["Main screen", [

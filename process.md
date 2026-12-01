@@ -146,7 +146,7 @@ Goal: agree on how the commands, their options and the screens of a terminal int
 
 Goal: agree on the **layout**, without colors or code, in a format the owner can edit.
 
-The `excalidraw-wireframes` skill (`.claude/skills/`) carries out this phase, with the Python helpers of `excalidraw-structures`, which write the file and preview it.
+The `excalidraw-wireframes` skill (`~/.claude/skills/`) carries out this phase, with the Python helpers of `excalidraw-structures`, which write the file and preview it.
 
 1. Claude Code generates an Excalidraw file in `docs/wireframes/` (a script writes the JSON with the helpers of the skill): grayscale, sample data close to real ones, one frame per screen or window size, **one group per block** so that a block moves in one click (double-click a block to edit one of its elements, **Ctrl+Shift+G** to ungroup it).
 2. It checks the result with an SVG preview before handing it over.
@@ -166,7 +166,7 @@ Working with the file:
 
 Goal: choose the style with real content, every scenario and every state, before writing the application.
 
-Three skills (`.claude/skills/`) carry out this phase, one job each: `html-mockups` builds the page from a starting page that draws terminals, with its style, terminal theme and `NO_COLOR` tabs; `mockup-screenshots` serves it and checks each change with a headless screenshot; `mockup-decisions` iterates on the chosen style one decision at a time and writes the tokens.
+Three skills (`~/.claude/skills/`) carry out this phase, one job each: `html-mockups` builds the page from a starting page that draws terminals, with its style, terminal theme and `NO_COLOR` tabs; `mockup-screenshots` serves it and checks each change with a headless screenshot; `mockup-decisions` iterates on the chosen style one decision at a time and writes the tokens.
 
 1. One self-contained HTML page in `docs/mockups/`, built from the approved wireframe: every frame of the wireframe becomes a terminal of its size in columns and rows, with sample data close to real ones.
 2. **Several styles on the same page, 3 or 4**, each with its own colors, borders, symbols and density, switched with **tabs at the top of the page**. The address keeps the chosen style (e.g. `?theme=slate`) to share it. Each style only sets tokens (CSS variables); the components use them all, so that a style is cheap to add or tweak.

@@ -34,11 +34,11 @@ At the start of each step, Claude Code says which tools the change needs, and wh
 | A message, a fix, a dependency | Build. |
 | A new option of a command | Specifications (its usage and output), then build. |
 | A new command | Specifications, structure (where it fits among the others), build. |
-| A new output to design (a table, colors, a progress bar) | Mock-up, then build; the decision in `specs.md`. |
+| A new output to design (a table, colors, a progress bar) | Mock-up, then build; the decision in `docs/branding.md`. |
 | A new screen of a terminal interface | Specifications, wireframe, mock-up, build. |
 | A new tool, a redesign | Every tool, in order. |
 
-Only when it helps, a step is split into sub-steps, one pull request each, each one coherent and tested on its own: a step that needs several tools, or more than one review (for example 4a (specifications and structure of a new command), 4b (its mock-up) and 4c (its build)). A small step stays whole, since each pull request also costs a review, the checks and an archive.
+Only when it helps, a step is split into sub-steps, one pull request each, each one coherent and tested on its own: a step that needs several tools (for example 4a (specifications and structure of a new command), 4b (its mock-up) and 4c (its build)), or more than about 30 minutes of work. How fine the split goes (four commits at most per sub-step) is set in `CLAUDE.md` (Specifications and roadmap), so that one rule decides. A small step stays whole, since each pull request also costs a review, the checks and an archive.
 When a step turns out larger than sized, stop and size it again with the owner rather than stretching the pull request.
 
 ## The backlog
@@ -78,7 +78,7 @@ Each tool has a **done when**: a list of facts anyone can check, not an impressi
 | [Structure](#structure) | The commands and their options change | The structure in Excalidraw, written in `specs.md` | The owner has moved the cards and chosen a lead; the parking area is empty (every item placed or sent to the backlog); the chosen lead is in `specs.md`. |
 | [Wireframes](#wireframes) | A screen of a terminal interface | `docs/wireframes/*.excalidraw` | The owner has approved every screen at the minimum terminal size and a wide one, with its empty, loading and error states. |
 | [Mock-up](#mock-up) | Any visual choice of a terminal interface or an output | `docs/mockups/*.html` | Every scenario and state of the specifications is shown at the minimum terminal size and a wide one, with and without colors, in a dark and a light terminal theme; no open decision is left on the page; the owner has chosen. |
-| [Design system](#design-system) | At the end of a mock-up, a new token | Design section of `specs.md` | Every color, width and symbol of the mock-up is a named token, with its fallback without colors and without Unicode; the mock-up uses only these tokens. |
+| [Design system](#design-system) | At the end of a mock-up, a new token | `docs/branding.md` | Every color, width and symbol of the mock-up is a named token, with its fallback without colors and without Unicode; the mock-up uses only these tokens. |
 | [Build](#build) | Always | One pull request per step | The checks and the CI are green; the acceptance examples of the step pass as tests; the review notes the owner chose are applied; `specs.md` matches the behavior; the owner has tried it (on every target system for a step that touches the system); the step's box of `roadmap.md` is checked and the pull request merged. |
 | [Release](#release) | The end of a cycle, a patch of fixes | Version tag, GitHub release | The version follows the rules of [Release](#release); the archives and `SHA256SUMS.txt` are published; one archive downloaded from the release runs (`--version`, `--help`) on each system the owner has; the README explains how to install and use it. |
 | [Retrospective](#retrospective) | The end of a cycle, or a tool that went badly | Changes to this file, the templates and the backlog | The success criteria of the version are checked one by one; the planned and actual pull requests are compared; the backlog is sorted; each lesson of `docs/lessons.md` is sorted where it applies (this file, `CLAUDE.md`, the skills, the agents, the templates) or dropped. |
@@ -189,7 +189,7 @@ Three skills (`~/.claude/skills/`) carry out this phase, one job each: `html-moc
 
 Goal: write down the visual choices once, so that the application and its future screens stay consistent.
 
-Write them in the design section of `specs.md` (or in `docs/design-system.md` when they grow), as named tokens:
+Write them in `docs/branding.md`, next to the decisions they come from (`mockup-decisions` skill), as named tokens; `specs.md` links to it for the look:
 
 - **Colors**: background, panels, borders, text, weak text, accent, warning, error, success; the colors of the domain (e.g. item rarities). Each token names its terminal color (one of the 16 named colors, or a 256-color or true-color value with the named color it falls back to), is readable on a dark and on a light terminal theme, and has its form without colors (a symbol, bold, reverse).
 - **Sizes**, in columns and rows: the minimum terminal size, the margins and gaps in cells, the widths at which the layout changes, the width of the columns of a table and what is cut first (with `…`) when the terminal is narrow.
@@ -225,7 +225,7 @@ What the tests cover, at least:
 1. Executable name, application icon, README (how to install, usage, help per system, services called and their risks).
 2. Choose the version ([Semantic Versioning](https://semver.org/)): **patch** for fixes only; **minor** for a new command, option or field that changes nothing existing; **major** (or minor before 1.0) for a breaking change: an option removed or renamed, an exit code or a JSON field changed, a configuration file that must be migrated. The `!` commits of the cycle (Conventional Commits) point to the breaking changes.
 3. Before the first release, a **refactoring pass over the whole repository, area by area** (a step of `roadmap.md`; `refactoring-pass` skill): `code-reviewer` in its area mode, one pass per area at once, each told what the others read and given the results of Clippy and of the tests run once before them; then a plan sorted by the consequence of each finding, the tests first, the moves then one commit per improvement, and reviews until no high nor medium finding is left. Then one pass before each minor version, on the code changed since the last. On rust-exile-market it found what the reviews of the branches couldn't (a rule that held on one path of three, tests that no longer tested what their name said) and was worth four pull requests.
-4. The security audit (`security-auditor`) of the whole repository at `main`, or, before a patch release and on the owner's word, of the changes since the last audited version: a critical or high finding blocks the tag. The Dependabot pull requests reviewed (`dependency-reviewer`), and no known vulnerability (`cargo audit`, installed once with `cargo install cargo-audit`).
+4. The security audit (`security-auditor`) of the whole repository at `main`, or, before a patch release and on the owner's word, of the changes since the last audited version: a critical or high finding blocks the tag. No known vulnerability (`cargo audit`, installed once with `cargo install cargo-audit`).
 5. Check the addresses the executable is built with (an update check, a link to the issues): `gh repo view --json nameWithOwner` gives the owner and the name of the repository of today, and a search of the code and the docs (`git grep -n '<owner>/'`) finds a link left on an old name. GitHub redirects a renamed account or repository, but an executable keeps the addresses it was built with, and the redirects stop as soon as someone claims the old name.
 6. Version in `Cargo.toml`, tag `vX.Y.Z` on the merged commit: the release workflow builds the archives, `SHA256SUMS.txt` and the release notes, generated from the pull requests of the cycle.
 7. Reread the release notes on GitHub: a short summary at the top for the users, and the breaking changes, with what to do, first.
@@ -278,7 +278,7 @@ The traps of the tools and of the environment met on the previous projects, with
 
 | Project | Pitfall and fix |
 |---|---|
-| rust-exile-market | A Flatpak browser only receives the opened file: serve the repository with `python3 -m http.server`. |
+| rust-exile-market | A Flatpak browser only receives the opened file: serve the repository root with `python3 docs/mockups/serve.py <port>`, without cache, on the port of the project ([Mock-up](#mock-up)). |
 | rust-exile-market | In the VS Code Flatpak, `~/.cargo/bin` is not on the `PATH` of the terminal: prepend it. |
 | rust-exile-market | On a free GitHub account, rulesets only protect public repositories. |
 | rust-exile-market | The VS Code Excalidraw extension neither autosaves nor reloads a file changed on disk: save, close, reopen. |

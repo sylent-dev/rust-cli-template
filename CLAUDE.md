@@ -93,6 +93,7 @@ Two folders are the exchange area between the owner and Claude Code. They are ig
 - When several pull requests are open anyway, resolve their conflicts before the owner sees them: as soon as the owner says a pull request is merged, rebase the others on `main` (`git rebase origin/main`, then `git push --force-with-lease`), run the checks again, and tell the owner when each one is ready to merge.
 - Name branches `<type>/<short-description>` in kebab-case, using the commit types below (e.g. `feat/json-output`, `fix/config-path`), or `explore/` for an exploration.
 - Work on the branch in the main project folder, which the owner has open in VS Code: a worktree outside it is invisible to them. Only when the owner may be testing another branch there (for example with `cargo run`), ask, and if so work in a separate Git worktree outside the project (`git worktree add <directory> -b <branch> origin/main`), give its exact path, and remove it with `git worktree remove <directory>` once the work is pushed.
+- When a tool (such as Orca) starts the session in a worktree it created, work in that worktree and don't move to the main folder: the tool shows the owner its changes there. Rename its branch to `<type>/<short-description>` (`git branch -m <type>/<short-description>`) before the first push, since the tool names it after itself and the naming rule above still holds.
 
 ## Commit messages
 

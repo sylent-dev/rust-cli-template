@@ -2,7 +2,7 @@
 
 The facts of this project that the shared review agents read: their method and the rules of each ecosystem live in [claude-skills](https://github.com/sylent-dev/claude-skills), installed in `~/.claude/agents/` and `~/.claude/agent-references/`. One `##` section per topic: an agent runs `grep -n '^## ' docs/agents.md`, then reads only its sections, and applies its generic rule when one is missing. When a fact here contradicts a rule of an ecosystem file, this file wins.
 
-A fact already written elsewhere is referred to, not copied. Sections read so far: `dependency-reviewer` reads Project, Stack, Reviewed files, Read when and Dependencies.
+A fact already written elsewhere is referred to, not copied. Sections read so far: `dependency-reviewer` reads Project, Stack, Reviewed files, Read when and Dependencies; `code-reviewer` reads Project, Stack, Reviewed files, Read when and Code review.
 
 The template writes the facts it knows; a new project fills in what is in angle brackets at its setup, and adds each fact as soon as it is true (a dependency that touches the system, versions that must move together).
 
@@ -19,6 +19,12 @@ The template writes the facts it knows; a new project fills in what is in angle 
 ## Reviewed files
 
 `src/` (with its tests), `build.rs` if any, `Cargo.toml`, `rust-toolchain.toml`, `clippy.toml`, `deny.toml`, `about.toml`, `about.hbs`, `.github/` (`CLAUDE.md`, Code review).
+
+## Code review
+
+- Checks: `cargo clippy --workspace --all-targets --all-features -- -D warnings` and `cargo test --workspace --all-features`.
+- Critical code: <what a quiet mistake would cost most, named with its modules>; in every project, the guardrails of an external service, the matching of outside data and what installs code on the user's machine (`CLAUDE.md`, Code review).
+- The recorded numbers of the ignored tests of measures, and the files a tool of the project generates, stay the same in a refactoring.
 
 ## Read when
 

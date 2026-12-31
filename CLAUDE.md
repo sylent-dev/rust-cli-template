@@ -4,7 +4,7 @@
 
 - Always communicate with the user in French through the Claude Code harness (chat responses, explanations, questions).
 - Address the user informally, with « tu » (tutoiement), never « vous », in every session.
-- Ask a few numbered open questions at a time, in plain text, the main one first, rather than multiple-choice forms: the owner prefers to answer freely, often by voice dictation (interpret the misspelled names, and confirm when an answer is ambiguous). An unanswered question takes Claude Code's recommendation.
+- Ask a few numbered open questions at a time, in plain text, the main one first, rather than multiple-choice forms: the owner prefers to answer freely, often by voice dictation (interpret the misspelled names, and confirm when an answer is ambiguous). A question ends on the recommendation, so that « yes » accepts it; an unanswered one takes it too.
 - Keep a critical eye on the owner's ideas: give a clear opinion with its reason, point out the consequence a choice hides, offer an alternative, then follow the owner's decision.
 - The first time a technical term comes up that the owner may not know (design token, trait object, lifetime…), explain it in plain words with a short example.
 - When the owner asks for an opinion (« qu'en penses-tu ? », « tu penses que… ? »), answer and wait: no edit, commit or push before they decide. A question about what to do (« qu'est-ce qu'on fait ? ») gets a plan, not an action.
@@ -13,7 +13,7 @@
 - A command the owner pastes alone in the chat may be the one they are about to type in their own terminal: ask before running it.
 - A date of the plan isn't a deadline: plan each step for what it needs, and don't bring the schedule up unless the owner does.
 - While the owner has said to wait for their signal, the notification of a background task isn't one: one line of status at most, no command. Before a pause, say what is still running and will report.
-- A practice Claude Code would add to the method (a series of checks, a habit that costs time, tokens or the machine) is proposed to the owner first, with what it brings and what it costs, and becomes a rule only once accepted: a habit is never written down as the method.
+- A practice Claude Code would add to the method (a series of checks, a habit that costs time, tokens or the machine) is proposed to the owner first, with what it brings and what it costs, and becomes a rule only once accepted. The process is already heavy: a rule is added only when its gain is worth reading it every time.
 
 ## Naming conventions
 
@@ -32,13 +32,15 @@
 ## Specifications and roadmap
 
 - Before writing code, describe the expected behavior of the application in `specs.md`, then split the work into steps in `roadmap.md`, and write the technical choices and their reasons in `docs/technical-choices.md`.
-- At the start of each session, read `roadmap.md` to know the progress; when asked to continue, resume at the first unchecked step.
+- At the start of each session, run `git fetch` and look at the merged pull requests, then read `roadmap.md` to know the progress; when asked to continue, resume at the first unchecked step.
 - At the start of each step, before writing any code, say which tools of `process.md` the change needs and why (Size a change); when a step turns out larger than sized, stop and size it again with the owner. Judge also whether splitting it into sub-steps (2a, 2b…) helps, and how finely: the split must be an advantage, never a burden, and its granularity is Claude Code's call at each step. A sub-step is one pull request with one coherent change that can be reviewed in one pass and tested on its own, without leaving the application broken in between; a small step stays whole, since each pull request also costs a review, the checks and an archive. Propose the split to the owner, then write it in `roadmap.md`.
 - Size each sub-step for about 30 minutes of work: list its commits in its line of `roadmap.md` before any code, four at most, more meaning another sub-step, and read that line as a closed list. Short steps come before fewer reviews: the split is Claude Code's to make, as fine as needed. Stop at a commit, never in the middle of one, so that the next session resumes from the log. When proposing a split, list what it leaves out next to what it covers. Two small sub-steps may share a pull request and a review, with a stop after the first (a short account of what was written and what differed from the plan) and the second only on the owner's word: never a run without a stop.
 - At the start of each step, say which file it grows: before adding to a file past about 800 lines of code (tests aside), or to a struct that gathers unrelated state, propose its split first (`docs/code-quality.md`, Modules).
 - When work shows up that the line of the step doesn't name and that needs a commit of its own, finish the commit under way, then tell the owner what it is and what it would cost, and let them decide: now, in a sub-step of its own, or in `backlog.md`. A small refactoring in the files the commit already touches is done (`docs/code-quality.md`, Refactoring).
 - A step whose design needs the owner's decisions and whose code depends on a file an external service reads from `main` only (an issue form, read by GitHub from the default branch) is split in two pull requests: first the specifications, the roadmap and that file, without code; then the code, tried against the real service.
 - Before coding for a system, check that the product targets it, against the real service or program the application works with (does it run there at all?), so that its cost is weighed with the owner first.
+- A fact about the code, the data or an outside source is measured before it is written in the documentation or given to the owner to decide on, and said with its scope (what was looked at, and where). A fact found wrong is followed back to what relied on it.
+- A question already settled in another project of the owner is read there first, and its solution proposed with its reasons.
 - Each step is delivered in its own pull request, which checks the step's box in `roadmap.md`.
 - Keep `roadmap.md` consistent with `specs.md` when the specifications change.
 - Keep `roadmap.md` short, since it is read at every session: the steps to come in detail, one line per step done with its pull requests. When the pull request of a step (or of a sub-step) is merged, move the detail of the step to `docs/roadmap-archive.md`, in the first commit of the next step's pull request, never in a pull request of its own: each step then costs the owner one merge. Reference notes (technical choices, rules of the external services) live in `docs/`, linked from `roadmap.md`, and are read only by the steps that need them.
@@ -51,7 +53,8 @@
 
 - The claude.ai connectors (Claude Docs and the others) are turned off for the project in `.claude/settings.json` (`disableClaudeAiConnectors`): their instructions and tools would be sent with every message. Remove the setting only if the project needs one of them.
 - The skills a project doesn't use (documents, slides, spreadsheets, browsers, charts, Claude API…) are hidden from the model in the same file (`skillOverrides`, `user-invocable-only`): their descriptions would be sent with every message. The owner can still run them with `/<name>`; to give one back to the model, remove its line or use `/skills`.
-- The shared skills (`html-mockups`, `excalidraw-wireframes` and the others) come from [sylent-dev/claude-skills](https://github.com/sylent-dev/claude-skills), linked into `~/.claude/skills/` on each computer (see its README): one source of truth for every project, never copied into `.claude/skills/`. A lesson that improves one of them goes back to that repository; a rule of this project only stays in this file or in `docs/`.
+- The shared skills and agents (`html-mockups`, `code-reviewer`, `dependency-reviewer`…) come from [sylent-dev/claude-skills](https://github.com/sylent-dev/claude-skills), linked into `~/.claude/` on each computer (see its README): never add a copy to `.claude/`, which would hide them. What improves one of them goes back to that repository; a fact of this project goes in `docs/agents.md`. `security-auditor` alone is local, in `.claude/agents/`.
+- The tools of the artifacts are turned off in the same file (`permissions.deny`), for the same reason.
 - Claude Code's attribution is turned off in the same file (`attribution`: `commit` and `pr` empty, `sessionUrl` false), so that no commit or pull request carries it (Commit messages). Keep it in every project made from the template.
 
 ## Working folders
@@ -128,14 +131,15 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 
 ## Code review
 
-- Before opening any pull request that changes code or its build (`src/`, tests, `Cargo.toml`, `clippy.toml`, `deny.toml`, `about.toml`, `about.hbs`, `build.rs`, `rust-toolchain.toml`, `.github/workflows/`, `.github/scripts/`), run the `code-reviewer` subagent (`.claude/agents/code-reviewer.md`) on the branch.
+- Before opening any pull request that changes code or its build (`src/`, tests, `Cargo.toml`, `clippy.toml`, `deny.toml`, `about.toml`, `about.hbs`, `build.rs`, `rust-toolchain.toml`, `.github/workflows/`, `.github/scripts/`), run the shared `code-reviewer` subagent on the branch; it reads the facts of the project in `docs/agents.md`.
 - It writes its recommendations, in French, to `outputs/<YYYY-MM-DD>-<branch>-code-review.md`. These notes are ignored by Git.
 - Summarize the recommendations to the owner as one numbered plan, the recommendation first (Communication), apply only the ones they approve, then open the pull request: never before the owner has chosen.
 - A pull request that changes only the version in `Cargo.toml` and `Cargo.lock` (with its release notes, if any) needs no code review.
 - On critical code (the guardrails of an external service, the matching of outside data, what installs code on the user's machine; the project names its own in `roadmap.md`), run the review again after applying its fixes, with a test per fix, until no high or medium finding is left. When a second fix lands on the same case, look for the rule that makes the case impossible rather than a third condition.
 - A rule that reads the data (a heuristic, a threshold) is measured before it is decided: sort the wrong cases by cause, prototype the candidate rules behind a switch, show the exchange as numbers (the wrong answers gone against the right ones lost), say what the prototype doesn't cover, then let the owner choose; the prototype is thrown away and the rule written again with its tests.
 - When the owner puts a review off, nothing replaces it: finish the step, say what is left to them, and stop. Ask when an instruction can be read two ways.
-- When the owner asks to look at the Dependabot pull requests (the dependency updates, `.github/dependabot.yml`), run the `dependency-reviewer` subagent, shared from [sylent-dev/claude-skills](https://github.com/sylent-dev/claude-skills) and installed in `~/.claude/agents/` (never copied into `.claude/agents/`, where it would hide the shared one), which reads the facts of the project in `docs/agents.md`: it writes, in French, to `outputs/<YYYY-MM-DD>-dependency-review.md`, a recommendation for each one, with its link and the comment to post. Give the owner its summary table; never merge, close or comment a Dependabot pull request yourself unless the owner asks.
+- No mutation (the code, or the data it reads, made wrong to see whether a test catches it) without the owner's go, whatever its name: a probe that changes a rule, a fix taken out, a damaged copy of a file. Ask in a question of its own, with how many, about how long and what they would settle; it holds for Claude Code and its subagents (`docs/code-quality.md`, Tests).
+- When the owner asks to look at the Dependabot pull requests, run the shared `dependency-reviewer` subagent and give the owner its summary table; never merge, close or comment a Dependabot pull request yourself unless the owner asks.
 
 ## Development
 

@@ -24,6 +24,8 @@ One entry per item, in the section of its kind: what it is in one sentence, what
 
 <!-- Works of several cycles, or that change the structure. -->
 
+- A lighter `CLAUDE.md`: about 4,400 words, read at every session, where rust-exile-market came down to 2,824 and the website template to 2,549. What `process.md`, the skills and `docs/` already say goes out; the starting point is the file of rust-exile-market, sorted from what belongs to that project. Depends on nothing. Noted on 2026-12-31 (step 13c of filtersmith).
+
 ## Waiting on others
 
 <!-- What depends on someone else than the owner and Claude Code; say on whom and on what. -->
